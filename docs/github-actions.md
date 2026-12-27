@@ -193,22 +193,24 @@ This optimization conserves GitHub Actions minutes and reduces build times by av
 - Checks out the repository code
 - Enables Git LFS (Large File Storage) to properly handle font files
 
-#### Step 2: Install Dependencies
+#### Step 2: Set Up Python and Install Dependencies
 
 ```yaml
+- uses: actions/setup-python@v6
+  with:
+    python-version: '3.12'
+
 - name: Install dependencies
   run: |
     sudo apt update && sudo apt install -y ffmpeg
-    python -m pip install --upgrade pip
-    pip install git+https://github.com/x0rzavi/github-readme-terminal.git@main
+    python -m pip install git+https://github.com/x0rzavi/github-readme-terminal.git@09333eace9e35c6d7705f92f5e669810e82283d1
 ```
 
 **What it does:**
 
-- Updates package lists
+- Selects Python 3.12 so Pillow 10.4.0 can install from a prebuilt wheel instead of building from source on the runner's default Python
 - Installs `ffmpeg` (required for GIF generation)
-- Upgrades pip to latest version
-- Installs the `github-readme-terminal` package (gifos library) directly from GitHub
+- Installs `gifos` (`github-readme-terminal`) from a fixed Git commit
 
 #### Step 3: Run Python Script
 
@@ -444,7 +446,7 @@ To manually trigger either workflow:
 
 **Terminal Workflow:**
 
-- Python 3.x (provided by Ubuntu runner)
+- Python 3.12 (selected by `actions/setup-python`)
 - `ffmpeg` - Video/GIF processing
 - `gifos` (github-readme-terminal) - Terminal GIF generation library
   - Source: <https://github.com/x0rzavi/github-readme-terminal>

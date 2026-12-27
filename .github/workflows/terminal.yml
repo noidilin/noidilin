@@ -26,11 +26,15 @@ jobs:
         with:
           lfs: true
 
+      # GIFOS requires Pillow <11, so use Python 3.12 to get a prebuilt wheel.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
       - name: Install dependencies
         run: |
           sudo apt update && sudo apt install -y ffmpeg
-          python -m pip install --upgrade pip
-          pip install git+https://github.com/x0rzavi/github-readme-terminal.git@main
+          python -m pip install git+https://github.com/x0rzavi/github-readme-terminal.git@09333eace9e35c6d7705f92f5e669810e82283d1
 
       - name: Run python script to generate output gif
         run: python main.py
